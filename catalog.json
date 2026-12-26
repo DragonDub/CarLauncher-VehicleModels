@@ -1,5 +1,24 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 1,
-  "models": []
+  "catalogVersion": 2,
+  "models": [
+    {
+      "id": "mazda2_de_5d",
+      "name": "Mazda 2 DE",
+      "subtitle": "2007–2014 · Schrägheck · 5 Türen",
+      "version": 1,
+      "format": "glb",
+      "url": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/main/models/mazda2/mazda2_de_2007_2014.glb",
+      "fileSizeBytes": 5765552,
+      "sha256": "1a01d7afa776b51deecba8109f78874d692ac4210a63a85a5131fd01781ed927",
+      "license": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "author": "DEMON_SCARY1235",
+        "source": "https://sketchfab.com/3d-models/mazda-2demio-mk3-2007-2014-de4a4d7518864732b0d4e4809a78ac0b",
+        "attributionFile": "models/mazda2/ATTRIBUTION.txt"
+      }
+    }
+  ]
 }
