@@ -1,0 +1,10 @@
+Vehicle model attribution
+
+This work is based on "Mazda 2/Demio MK3 2007-2014"
+https://sketchfab.com/3d-models/mazda-2demio-mk3-2007-2014-de4a4d7518864732b0d4e4809a78ac0b
+by DEMON_SCARY1235 (https://sketchfab.com/szymonpasterczyk734)
+licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+The model was supplied by the project maintainer and converted from glTF to GLB
+for packaging in CarLauncher. The model's original authorship and license remain unchanged.
