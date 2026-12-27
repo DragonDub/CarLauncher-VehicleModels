@@ -55,6 +55,16 @@
         ]
       },
       "mode": "original"
+    },
+    "rim": {
+      "match": {
+        "materialNames": [
+          "am5eunew1_chrome-material",
+          "am5eunew1_raceparts-material",
+          "am5eunew1_grey2-material"
+        ]
+      },
+      "mode": "original"
     }
   },
   "parts": {
