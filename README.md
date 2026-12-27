@@ -5,7 +5,8 @@ Public model catalog and downloadable 3D vehicle assets for [CarLauncher](https:
 ## Structure
 
 - `catalog.json` — versioned catalog consumed by CarLauncher.
-- `models/<brand>/<model>/` — model assets and per-model attribution/license files.
+- `models/<brand>/<model>/` — GLB asset, mandatory `config.json`, and per-model attribution/license files.
+- `schema/vehicle-model-config-v1.schema.json` — JSON Schema for the versioned model configuration.
 
 ## Publishing a model
 
@@ -16,10 +17,17 @@ Public model catalog and downloadable 3D vehicle assets for [CarLauncher](https:
 5. Add or update its entry in `catalog.json`.
 6. Commit the model and catalog together.
 
-CarLauncher downloads a model only when the user selects it for the first time, verifies its SHA-256 checksum, and caches it for offline use.
+CarLauncher downloads a model only when the user selects it for the first time, verifies its SHA-256 checksum, downloads and validates the matching `config.json`, and caches both for offline use.
 
 ## Catalog format
 
 The catalog uses schema version 1. Each model entry contains a stable ID, display metadata, version, relative asset URLs, byte size, SHA-256 checksum, and license/attribution information.
+
+Each model directory must contain:
+- the GLB asset referenced by the catalog,
+- `config.json` following the Vehicle Model Config v1 schema,
+- the original license and attribution file.
+
+The configuration has the top-level sections `model`, `materials`, `parts`, `transforms`, `rendering`, and `camera`. Positions use meters, rotations use degrees, and scale is multiplicative. Per-part transforms default to `offset`, preserving the original GLB transforms. Glass defaults to `frosted`; models may override it per material. Do not guess part offsets: mark uncalibrated parts with `calibrationRequired: true` until their geometry has been inspected.
 
 Do not add models unless their redistribution terms have been checked. Keep the original license and attribution with each asset.
