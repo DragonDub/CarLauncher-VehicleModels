@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/main/schema/vehicle-model-config-v1.schema.json",
+  "title": "CarLauncher Vehicle Model Config v1",
+  "type": "object",
+  "required": ["schemaVersion", "model", "materials", "parts", "transforms", "rendering", "camera"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "model": {
+      "type": "object",
+      "required": ["id", "catalogId", "brand", "name", "asset", "units"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "catalogId": { "type": "string", "minLength": 1 },
+        "brand": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "modelYears": { "type": "string" },
+        "bodyStyle": { "type": "string" },
+        "asset": { "type": "string", "minLength": 1 },
+        "units": { "enum": ["meters", "centimeters", "millimeters"] },
+        "coordinateSystem": {
+          "type": "object",
+          "properties": {
+            "up": { "enum": ["X", "Y", "Z"] },
+            "forward": { "enum": ["X", "Y", "Z"] },
+            "right": { "enum": ["X", "Y", "Z"] }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["match"],
+        "properties": {
+          "match": {
+            "type": "object",
+            "properties": {
+              "materialNames": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+              "nodeNames": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+            },
+            "additionalProperties": false
+          },
+          "colorSource": { "enum": ["user", "original", "fixed"] },
+          "enabled": { "type": "boolean" },
+          "mode": { "enum": ["original", "transparent", "frosted"] },
+          "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+          "baseColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$" },
+          "roughness": { "type": "number", "minimum": 0, "maximum": 1 },
+          "metallic": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "parts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["match", "transform"],
+        "properties": {
+          "match": {
+            "type": "object",
+            "properties": {
+              "nodeNames": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+              "parentNodeNames": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+              "materialNames": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+            },
+            "additionalProperties": false
+          },
+          "role": { "type": "string" },
+          "side": { "enum": ["left", "right", "center"] },
+          "axle": { "enum": ["front", "rear", "none"] },
+          "calibrationRequired": { "type": "boolean" },
+          "transform": { "$ref": "#/$defs/transform" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "transforms": {
+      "type": "object",
+      "required": ["defaultMode", "positionUnit", "rotationUnit", "scaleMode"],
+      "properties": {
+        "defaultMode": { "enum": ["offset", "replace"] },
+        "positionUnit": { "enum": ["meters", "centimeters", "millimeters"] },
+        "rotationUnit": { "const": "degrees" },
+        "scaleMode": { "const": "multiplicative" }
+      },
+      "additionalProperties": false
+    },
+    "rendering": {
+      "type": "object",
+      "properties": {
+        "glassDefaultMode": { "enum": ["original", "transparent", "frosted"] },
+        "preserveUnmatchedMaterials": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "position": { "$ref": "#/$defs/vector3" },
+        "rotation": { "$ref": "#/$defs/vector3" },
+        "target": { "$ref": "#/$defs/vector3" },
+        "fieldOfView": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "vector3": { "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }, { "type": "number" }], "minItems": 3, "maxItems": 3 },
+    "transform": {
+      "type": "object",
+      "required": ["mode", "position", "rotation", "scale"],
+      "properties": {
+        "mode": { "enum": ["offset", "replace"] },
+        "position": { "$ref": "#/$defs/vector3" },
+        "rotation": { "$ref": "#/$defs/vector3" },
+        "scale": { "$ref": "#/$defs/vector3" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

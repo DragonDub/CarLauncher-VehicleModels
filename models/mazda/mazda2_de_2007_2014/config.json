@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "model": {
+    "id": "mazda2_de_2007_2014",
+    "catalogId": "mazda2_de_5d",
+    "brand": "mazda",
+    "name": "Mazda 2 DE",
+    "modelYears": "2007-2014",
+    "bodyStyle": "hatchback_5d",
+    "asset": "mazda2_de_2007_2014.glb",
+    "units": "meters"
+  },
+  "materials": {
+    "body_paint": {
+      "match": {
+        "materialNames": [
+          "am5eunew1-material"
+        ]
+      },
+      "colorSource": "user",
+      "enabled": true
+    },
+    "glass": {
+      "match": {
+        "materialNames": [
+          "am5eunew1_glass-material"
+        ]
+      },
+      "mode": "frosted",
+      "opacity": 1,
+      "baseColor": "#C7D0D8",
+      "roughness": 0.88,
+      "metallic": 0
+    },
+    "tire": {
+      "match": {
+        "materialNames": [
+          "tire_01a-material"
+        ]
+      },
+      "mode": "original"
+    },
+    "chrome": {
+      "match": {
+        "materialNames": [
+          "am5eunew1_chrome-material"
+        ]
+      },
+      "mode": "original"
+    },
+    "underbody": {
+      "match": {
+        "materialNames": [
+          "am5eunew1_underbody-material"
+        ]
+      },
+      "mode": "original"
+    }
+  },
+  "parts": {
+    "wheel_front_left": {
+      "match": {
+        "parentNodeNames": [
+          "fmmazda2_wheels",
+          "fmmazda2_tires"
+        ]
+      },
+      "role": "wheel",
+      "side": "left",
+      "axle": "front",
+      "transform": {
+        "mode": "offset",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "calibrationRequired": true
+    },
+    "wheel_front_right": {
+      "match": {
+        "parentNodeNames": [
+          "fmmazda2_wheels",
+          "fmmazda2_tires"
+        ]
+      },
+      "role": "wheel",
+      "side": "right",
+      "axle": "front",
+      "transform": {
+        "mode": "offset",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "calibrationRequired": true
+    },
+    "wheel_rear_left": {
+      "match": {
+        "parentNodeNames": [
+          "fmmazda2_wheels",
+          "fmmazda2_tires"
+        ]
+      },
+      "role": "wheel",
+      "side": "left",
+      "axle": "rear",
+      "transform": {
+        "mode": "offset",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "calibrationRequired": true
+    },
+    "wheel_rear_right": {
+      "match": {
+        "parentNodeNames": [
+          "fmmazda2_wheels",
+          "fmmazda2_tires"
+        ]
+      },
+      "role": "wheel",
+      "side": "right",
+      "axle": "rear",
+      "transform": {
+        "mode": "offset",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "calibrationRequired": true
+    }
+  },
+  "transforms": {
+    "defaultMode": "offset",
+    "positionUnit": "meters",
+    "rotationUnit": "degrees",
+    "scaleMode": "multiplicative"
+  },
+  "rendering": {
+    "glassDefaultMode": "frosted",
+    "preserveUnmatchedMaterials": true
+  },
+  "camera": {}
+}
