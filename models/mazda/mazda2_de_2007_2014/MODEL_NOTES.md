@@ -48,6 +48,8 @@ The four wheel part entries in `config.json` contain provisional source-space po
 
 The source model's largest dimension is 3.9985319376 m (longitudinal Y). The app scales detached wheel instances by the reciprocal of this same dimension so their scale matches the body ModelNode's `scaleToUnits=1.0` normalization.
 
+The wheel nodes must receive their configured `position` and `rotation` through the declarative `ModelNode` parameters. Setting these only inside the composable's `apply` block is not sufficient: SceneView reapplies the declarative transform afterwards, which would reset the detached instances to the origin and make the four wheels overlap.
+
 ## Materials
 
 - Body paint: `am5eunew1-material`
