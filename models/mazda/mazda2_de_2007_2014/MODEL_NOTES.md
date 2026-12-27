@@ -44,7 +44,9 @@ The model's visible geometry uses X as lateral, Y as longitudinal and Z as verti
 
 ## Calibration status
 
-The four wheel part entries in `config.json` deliberately have zero offsets and `calibrationRequired: true`. Do not treat these as final wheel positions. Exact wheel-center positions still need to be calibrated against the body wheel arches in the renderer's normalized coordinate space.
+The four wheel part entries in `config.json` contain provisional source-space positions based on the visible wheel-arch geometry. The wheel center height is set to Z=0.62 m rather than the previous 0.306 m estimate: the latter placed the tyre's bottom at the model origin, below the body sill. The current wheel coordinates remain marked `calibrationRequired: true` and must be visually checked in the renderer before being declared final.
+
+The source model's largest dimension is 3.9985319376 m (longitudinal Y). The app scales detached wheel instances by the reciprocal of this same dimension so their scale matches the body ModelNode's `scaleToUnits=1.0` normalization.
 
 ## Materials
 
