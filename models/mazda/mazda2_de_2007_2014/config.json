@@ -8,7 +8,8 @@
     "modelYears": "2007-2014",
     "bodyStyle": "hatchback_5d",
     "asset": "mazda2_de_2007_2014.glb",
-    "units": "meters"
+    "units": "meters",
+    "normalizationMaxExtent": 3.9985319376
   },
   "materials": {
     "body_paint": {
@@ -81,14 +82,14 @@
       "transform": {
         "mode": "offset",
         "position": [
-          0,
-          0,
-          0
+          -0.7035,
+          -1.291,
+          0.306
         ],
         "rotation": [
           0,
           0,
-          0
+          180
         ],
         "scale": [
           1,
@@ -111,9 +112,9 @@
       "transform": {
         "mode": "offset",
         "position": [
-          0,
-          0,
-          0
+          0.7035,
+          -1.291,
+          0.306
         ],
         "rotation": [
           0,
@@ -141,14 +142,14 @@
       "transform": {
         "mode": "offset",
         "position": [
-          0,
-          0,
-          0
+          -0.7035,
+          1.199,
+          0.306
         ],
         "rotation": [
           0,
           0,
-          0
+          180
         ],
         "scale": [
           1,
@@ -171,9 +172,9 @@
       "transform": {
         "mode": "offset",
         "position": [
-          0,
-          0,
-          0
+          0.7035,
+          1.199,
+          0.306
         ],
         "rotation": [
           0,
