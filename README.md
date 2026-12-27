@@ -28,6 +28,6 @@ Each model directory must contain:
 - `config.json` following the Vehicle Model Config v1 schema,
 - the original license and attribution file.
 
-The configuration has the top-level sections `model`, `materials`, `parts`, `transforms`, `rendering`, and `camera`. Positions use meters, rotations use degrees, and scale is multiplicative. Per-part transforms default to `offset`, preserving the original GLB transforms. Glass defaults to `frosted`; models may override it per material. Do not guess part offsets: mark uncalibrated parts with `calibrationRequired: true` until their geometry has been inspected.
+The configuration has the top-level sections `model`, `materials`, `parts`, `transforms`, `rendering`, and `camera`. Positions use meters in the source GLB coordinate system, rotations use degrees, and scale is multiplicative. Every model must declare `model.normalizationMaxExtent`, the largest source-space dimension in meters, so detached part instances use exactly the same normalization as the body model. Per-part transforms default to `offset`, preserving the original GLB transforms. Glass defaults to `frosted`; models may override it per material. Do not guess part offsets: mark uncalibrated parts with `calibrationRequired: true` until their geometry has been inspected.
 
 Do not add models unless their redistribution terms have been checked. Keep the original license and attribution with each asset.
