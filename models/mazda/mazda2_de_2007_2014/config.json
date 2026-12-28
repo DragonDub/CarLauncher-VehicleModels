@@ -27,6 +27,7 @@
       "enabled": true
     },
     "glass": {
+      "role": "glass",
       "match": {
         "materialNames": [
           "am5eunew1_glass-material"
