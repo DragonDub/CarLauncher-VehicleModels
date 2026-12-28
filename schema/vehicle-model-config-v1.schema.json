@@ -308,8 +308,16 @@
         },
         "fieldOfView": {
           "type": "number",
-          "exclusiveMinimum": 0,
-          "exclusiveMaximum": 180
+          "minimum": 1,
+          "maximum": 179
+        },
+        "near": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "far": {
+          "type": "number",
+          "exclusiveMinimum": 0
         }
       },
       "additionalProperties": false
