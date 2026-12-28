@@ -41,9 +41,16 @@
       "match": {
         "materialNames": [
           "tire_01a-material"
+        ],
+        "nodeNames": [
+          "fmmazda2_tires"
         ]
       },
-      "mode": "original"
+      "mode": "original",
+      "colorSource": "fixed",
+      "baseColor": "#080808",
+      "roughness": 0.98,
+      "metallic": 0
     },
     "chrome": {
       "match": {
