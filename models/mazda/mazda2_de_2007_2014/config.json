@@ -9,7 +9,12 @@
     "bodyStyle": "hatchback_5d",
     "asset": "mazda2_de_2007_2014.glb",
     "units": "meters",
-    "normalizationMaxExtent": 3.9985319376
+    "normalizationMaxExtent": 3.9985319376,
+    "sourceToSceneMatrix": [
+      [1, 0, 0],
+      [0, 0, 1],
+      [0, -1, 0]
+    ]
   },
   "materials": {
     "body_paint": {
