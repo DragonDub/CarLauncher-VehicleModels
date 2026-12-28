@@ -18,12 +18,12 @@
   },
   "materials": {
     "body_paint": {
+      "role": "vehicle_paint",
       "match": {
         "materialNames": [
           "am5eunew1-material"
         ]
       },
-      "colorSource": "user",
       "enabled": true
     },
     "glass": {
@@ -85,13 +85,13 @@
       "mode": "original"
     },
     "body_badges": {
+      "role": "vehicle_paint",
       "match": {
         "nodeNames": [
           "fmmazda2_badges_mazda2",
           "fmmazda2_badges_demio"
         ]
       },
-      "colorSource": "user",
       "enabled": true
     }
   },
