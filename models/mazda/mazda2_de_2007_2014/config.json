@@ -21,7 +21,7 @@
       "role": "vehicle_paint",
       "match": {
         "materialNames": [
-          "am5eunew1"
+          "am5eunew1-material"
         ],
         "parentNodeNames": [
           "fmmazda2_body"
