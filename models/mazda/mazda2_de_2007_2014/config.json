@@ -25,6 +25,10 @@
       "match": {
         "materialNames": [
           "am5eunew1_glass-material"
+        ],
+        "nodeNames": [
+          "fmmazda2_mirror_R",
+          "fmmazda2_mirror_L"
         ]
       },
       "mode": "frosted",
@@ -66,6 +70,16 @@
         ]
       },
       "mode": "original"
+    },
+    "body_badges": {
+      "match": {
+        "nodeNames": [
+          "fmmazda2_badges_mazda2",
+          "fmmazda2_badges_demio"
+        ]
+      },
+      "colorSource": "user",
+      "enabled": true
     }
   },
   "parts": {
