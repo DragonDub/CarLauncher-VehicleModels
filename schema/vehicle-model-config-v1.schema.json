@@ -140,6 +140,10 @@
             },
             "additionalProperties": false
           },
+          "role": {
+            "type": "string",
+            "description": "Semantic material role, such as glass; used for model-level rendering defaults."
+          },
           "colorSource": {
             "enum": [
               "user",
