@@ -92,6 +92,15 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "description": "Largest source-space model dimension in meters, used to scale detached part instances consistently with the body."
+        },
+        "sourceToSceneMatrix": {
+          "type": "array",
+          "description": "3x3 basis transform from source GLB coordinates to the renderer coordinate system.",
+          "items": {
+            "$ref": "#/$defs/vector3"
+          },
+          "minItems": 3,
+          "maxItems": 3
         }
       },
       "additionalProperties": false
