@@ -296,15 +296,19 @@
     },
     "camera": {
       "type": "object",
+      "description": "Optional camera framing in source GLB coordinates and meters.",
       "properties": {
         "position": {
-          "$ref": "#/$defs/vector3"
+          "$ref": "#/$defs/vector3",
+          "description": "Camera position in source model coordinates. Required when any camera setting is specified."
         },
         "rotation": {
-          "$ref": "#/$defs/vector3"
+          "$ref": "#/$defs/vector3",
+          "description": "Camera Euler rotation in degrees. Use instead of target."
         },
         "target": {
-          "$ref": "#/$defs/vector3"
+          "$ref": "#/$defs/vector3",
+          "description": "Look-at target in source model coordinates. Use instead of rotation."
         },
         "fieldOfView": {
           "type": "number",
@@ -320,6 +324,15 @@
           "exclusiveMinimum": 0
         }
       },
+      "allOf": [
+        {
+          "if": { "minProperties": 1 },
+          "then": { "required": ["position"] }
+        },
+        {
+          "not": { "required": ["target", "rotation"] }
+        }
+      ],
       "additionalProperties": false
     }
   },
