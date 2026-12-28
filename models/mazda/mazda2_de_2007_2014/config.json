@@ -31,10 +31,6 @@
       "match": {
         "materialNames": [
           "am5eunew1_glass-material"
-        ],
-        "nodeNames": [
-          "fmmazda2_mirror_R",
-          "fmmazda2_mirror_L"
         ]
       },
       "mode": "frosted",
@@ -108,21 +104,9 @@
       "axle": "front",
       "transform": {
         "mode": "offset",
-        "position": [
-          -0.7035,
-          -1.391,
-          0.39
-        ],
-        "rotation": [
-          0,
-          0,
-          180
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
+        "position": [-0.7035, -1.391, 0.39],
+        "rotation": [0, 0, 180],
+        "scale": [1, 1, 1]
       },
       "calibrationRequired": true
     },
@@ -139,21 +123,9 @@
       "axle": "front",
       "transform": {
         "mode": "offset",
-        "position": [
-          0.7035,
-          -1.391,
-          0.39
-        ],
-        "rotation": [
-          0,
-          0,
-          0
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
+        "position": [0.7035, -1.391, 0.39],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
       },
       "calibrationRequired": true
     },
@@ -170,21 +142,9 @@
       "axle": "rear",
       "transform": {
         "mode": "offset",
-        "position": [
-          -0.7035,
-          1.086,
-          0.39
-        ],
-        "rotation": [
-          0,
-          0,
-          180
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
+        "position": [-0.7035, 1.086, 0.39],
+        "rotation": [0, 0, 180],
+        "scale": [1, 1, 1]
       },
       "calibrationRequired": true
     },
@@ -201,21 +161,9 @@
       "axle": "rear",
       "transform": {
         "mode": "offset",
-        "position": [
-          0.7035,
-          1.086,
-          0.39
-        ],
-        "rotation": [
-          0,
-          0,
-          0
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
+        "position": [0.7035, 1.086, 0.39],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
       },
       "calibrationRequired": true
     }
