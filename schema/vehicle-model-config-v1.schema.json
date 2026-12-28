@@ -95,7 +95,7 @@
         },
         "sourceToSceneMatrix": {
           "type": "array",
-          "description": "3x3 basis transform from source GLB coordinates to the renderer coordinate system.",
+          "description": "3x3 right-handed signed permutation matrix from source GLB coordinates to renderer coordinates; rows and columns each contain exactly one +1 or -1.",
           "items": {
             "$ref": "#/$defs/vector3"
           },
