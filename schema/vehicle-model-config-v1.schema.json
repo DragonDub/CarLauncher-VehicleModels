@@ -360,7 +360,6 @@
     "transform": {
       "type": "object",
       "required": [
-        "mode",
         "position",
         "rotation",
         "scale"
