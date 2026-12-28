@@ -22,9 +22,6 @@
       "match": {
         "materialNames": [
           "am5eunew1-material"
-        ],
-        "parentNodeNames": [
-          "fmmazda2_body"
         ]
       },
       "enabled": true
