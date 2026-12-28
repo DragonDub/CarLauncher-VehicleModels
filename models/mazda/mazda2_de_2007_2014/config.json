@@ -21,7 +21,10 @@
       "role": "vehicle_paint",
       "match": {
         "materialNames": [
-          "am5eunew1-material"
+          "am5eunew1"
+        ],
+        "parentNodeNames": [
+          "fmmazda2_body"
         ]
       },
       "enabled": true
@@ -85,14 +88,13 @@
       "mode": "original"
     },
     "body_badges": {
-      "role": "vehicle_paint",
       "match": {
         "nodeNames": [
           "fmmazda2_badges_mazda2",
           "fmmazda2_badges_demio"
         ]
       },
-      "enabled": true
+      "mode": "original"
     }
   },
   "parts": {
