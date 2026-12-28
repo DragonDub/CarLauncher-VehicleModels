@@ -219,6 +219,10 @@
           "role": {
             "type": "string"
           },
+          "detached": {
+            "type": "boolean",
+            "description": "Render this configured part as an independent model instance."
+          },
           "side": {
             "enum": [
               "left",
