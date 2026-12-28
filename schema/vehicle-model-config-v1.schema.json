@@ -142,7 +142,7 @@
           },
           "role": {
             "type": "string",
-            "description": "Semantic material role, such as glass; used for model-level rendering defaults."
+            "description": "Semantic material role. vehicle_paint marks materials whose color is always controlled by the CarLauncher user paint selection; glass enables glass defaults."
           },
           "colorSource": {
             "enum": [
