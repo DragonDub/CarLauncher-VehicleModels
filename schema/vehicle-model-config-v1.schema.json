@@ -181,7 +181,38 @@
             "maximum": 1
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "role": {
+                  "const": "vehicle_paint"
+                }
+              },
+              "required": [
+                "role"
+              ]
+            },
+            "then": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "baseColor"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "colorSource"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "description": "Material rule. For role vehicle_paint, do not define baseColor or colorSource; CarLauncher supplies the selected paint color."
       }
     },
     "parts": {
@@ -330,11 +361,22 @@
       },
       "allOf": [
         {
-          "if": { "minProperties": 1 },
-          "then": { "required": ["position"] }
+          "if": {
+            "minProperties": 1
+          },
+          "then": {
+            "required": [
+              "position"
+            ]
+          }
         },
         {
-          "not": { "required": ["target", "rotation"] }
+          "not": {
+            "required": [
+              "target",
+              "rotation"
+            ]
+          }
         }
       ],
       "additionalProperties": false
