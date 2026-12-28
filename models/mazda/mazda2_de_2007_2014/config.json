@@ -103,6 +103,7 @@
         ]
       },
       "role": "wheel",
+      "detached": true,
       "side": "left",
       "axle": "front",
       "transform": {
@@ -133,6 +134,7 @@
         ]
       },
       "role": "wheel",
+      "detached": true,
       "side": "right",
       "axle": "front",
       "transform": {
@@ -163,6 +165,7 @@
         ]
       },
       "role": "wheel",
+      "detached": true,
       "side": "left",
       "axle": "rear",
       "transform": {
@@ -193,6 +196,7 @@
         ]
       },
       "role": "wheel",
+      "detached": true,
       "side": "right",
       "axle": "rear",
       "transform": {
