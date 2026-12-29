@@ -1,18 +1,30 @@
 # SEAT Mii
 
-This directory is reserved for the SEAT Mii vehicle model used by CarLauncher.
+This directory is reserved for the SEAT Mii Electric vehicle model used by CarLauncher.
+
+## Selected source model
+
+- Title: Seat Mii Electric
+- Creator shown on Sketchfab: KOElkast1007
+- Sketchfab: https://sketchfab.com/3d-models/seat-mii-electric-6f3022328ab0487b845c2bbacbe293e8
+- Published: 2024-12-21
+- Source page reports approximately 1.2M triangles and 598.5k vertices.
+- The Sketchfab description states that the model was ripped from a BeamNG.drive mod and links to: https://www.modland.net/beamng.drive-mods/cars/seat-mii-electric.html
+- Sketchfab currently displays the “Free Standard” license label.
+
+**Rights review required:** The uploader's description says the asset was ripped from a third-party BeamNG.drive mod. The Sketchfab license label alone does not establish that the uploader owns the necessary rights or can authorize redistribution of the underlying mod-derived asset. Do not commit or redistribute the downloaded model in this public repository until the original mod's terms and the uploader's authority to license it have been verified, or explicit permission has been obtained from the relevant rights holder.
 
 ## Expected files
 
-- `<model-asset>.glb` — optimized binary glTF model.
+- `seat_mii_electric.glb` — optimized binary glTF model.
 - `config.json` — CarLauncher Vehicle Model Config v1.
-- `ATTRIBUTION.txt` — original author, source URL, exact license and required attribution.
+- `ATTRIBUTION.txt` — original author, source URL, exact applicable license and required attribution.
 - Optional preview image.
 
 ## Integration checklist
 
-- [ ] Add the purchased/source model and preserve its original license information.
-- [ ] Confirm that the license permits redistribution from the public CarLauncher vehicle-model repository.
+- [ ] Resolve the redistribution rights issue described above.
+- [ ] Add the authorized source model and preserve its original license information.
 - [ ] Convert to GLB and optimize for mobile rendering.
 - [ ] Inspect mesh and material names; map body paint, glass, tires, rims, badges and other fixed-finish parts in `config.json`.
 - [ ] Identify wheel meshes and calibrate all four wheel transforms from the actual model.
