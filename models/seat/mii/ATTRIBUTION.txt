@@ -1,0 +1,17 @@
+# SEAT Mii Electric — Attribution and rights status
+
+- Model title: Seat Mii Electric
+- Creator shown on Sketchfab: KOElkast1007
+- Sketchfab source: https://sketchfab.com/3d-models/seat-mii-electric-6f3022328ab0487b845c2bbacbe293e8
+- Original BeamNG mod listing: https://www.modland.net/beamng.drive-mods/cars/seat-mii-electric.html
+- ModLand credits shown: TTN / TwoTwoNine
+
+## License status: UNVERIFIED
+
+This file records attribution only. It does **not** assert that the model is licensed under Creative Commons, and it does not grant permission to redistribute or relicense the underlying asset.
+
+The Sketchfab page displays a “Free Standard” label, but its description says the model was ripped from a third-party BeamNG.drive mod. The linked ModLand listing does not show a clear license or redistribution grant. The identity of the original rightsholder and the applicable permissions therefore remain unverified.
+
+Do not treat creator credit as a substitute for a license. Before public redistribution or continued catalog distribution, obtain and document permission from the relevant rightsholder or verify an applicable license that permits this use.
+
+This model is currently cataloged with an explicit unverified-rights status for internal evaluation; it must not be represented as CC-BY or another Creative Commons work unless that is confirmed.
