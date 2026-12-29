@@ -27,9 +27,9 @@ def repo_path(url: str) -> Path:
     if parsed.scheme != "https" or parsed.netloc != "raw.githubusercontent.com":
         fail(f"Expected a raw.githubusercontent.com HTTPS URL: {url}")
     parts = parsed.path.lstrip("/").split("/", 2)
-    if len(parts) != 3 or parts[1] not in {"main"}:
+    if len(parts) != 3 or not parts[2].startswith("main/"):
         fail(f"Expected a URL targeting the main branch: {url}")
-    return ROOT / unquote(parts[2])
+    return ROOT / unquote(parts[2][5:])
 
 
 def read_glb(path: Path) -> dict:
