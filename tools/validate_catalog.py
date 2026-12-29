@@ -27,8 +27,8 @@ def repo_path(url: str) -> Path:
     if parsed.scheme != "https" or parsed.netloc != "raw.githubusercontent.com":
         fail(f"Expected a raw.githubusercontent.com HTTPS URL: {url}")
     parts = parsed.path.lstrip("/").split("/", 2)
-    if len(parts) != 3 or not parts[2].startswith("main/"):
-        fail(f"Expected a URL targeting the main branch: {url}")
+    if len(parts) != 3 or parts[0] != "DragonDub" or parts[1] != "CarLauncher-VehicleModels" or not parts[2].startswith("main/"):
+        fail(f"Expected a URL targeting this repository's main branch: {url}")
     return ROOT / unquote(parts[2][5:])
 
 
@@ -74,7 +74,11 @@ def validate_model(entry: dict) -> list[str]:
         fail(f"{model_id}: SHA-256 mismatch ({digest})")
 
     glb = read_glb(asset_path)
+    if asset_path.parent != config_path.parent:
+        fail(f"{model_id}: GLB and config must be stored together")
     config = json.loads(config_path.read_text(encoding="utf-8"))
+    if config.get("model", {}).get("asset") != asset_path.name:
+        fail(f"{model_id}: config model.asset does not match the catalog GLB")
     if config.get("schemaVersion") != 1:
         fail(f"{model_id}: unsupported config schema")
     if config.get("model", {}).get("catalogId") != model_id:
@@ -114,6 +118,16 @@ def validate_model(entry: dict) -> list[str]:
     }
     if len(wheels) != 4:
         fail(f"{model_id}: expected four detached wheel parts, found {len(wheels)}")
+    wheel_positions = {
+        (part.get("axle"), part.get("side"))
+        for part in wheels.values()
+    }
+    expected_wheel_positions = {
+        ("front", "left"), ("front", "right"),
+        ("rear", "left"), ("rear", "right"),
+    }
+    if wheel_positions != expected_wheel_positions:
+        fail(f"{model_id}: detached wheel definitions must cover front/rear and left/right exactly once")
 
     warnings = []
     pending = sorted(name for name, part in wheels.items() if part.get("calibrationRequired"))
