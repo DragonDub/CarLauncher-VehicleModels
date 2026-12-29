@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "model": {
+    "id": "seat_mii_electric",
+    "catalogId": "seat_mii_electric_5d",
+    "brand": "seat",
+    "name": "SEAT Mii Electric",
+    "bodyStyle": "hatchback_5d",
+    "asset": "seat_mii.glb",
+    "units": "meters",
+    "normalizationMaxExtent": 3.572,
+    "sourceToSceneMatrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "materials": {
+    "body_paint": {
+      "role": "vehicle_paint",
+      "match": {
+        "materialNames": [
+          "seatmiie_body"
+        ]
+      },
+      "enabled": true
+    },
+    "glass": {
+      "role": "glass",
+      "match": {
+        "materialNames": [
+          "seatmiie_glass"
+        ]
+      },
+      "mode": "frosted",
+      "opacity": 1,
+      "baseColor": "#C7D0D8",
+      "roughness": 0.88,
+      "metallic": 0
+    },
+    "tire": {
+      "match": {
+        "materialNames": [
+          "seatmiie_tire_mat2"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "fixed",
+      "baseColor": "#080808",
+      "roughness": 0.98,
+      "metallic": 0
+    },
+    "rim": {
+      "match": {
+        "materialNames": [
+          "seatmiie_wheel"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    },
+    "chrome": {
+      "match": {
+        "materialNames": [
+          "seatmiie_metal",
+          "seatmiie_silver_d"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "fixed",
+      "baseColor": "#C0C0C0",
+      "roughness": 0.32,
+      "metallic": 0.72
+    },
+    "metal_transparent": {
+      "match": {
+        "materialNames": [
+          "seatmiie_metal_transparent"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    },
+    "body_trim": {
+      "match": {
+        "materialNames": [
+          "seatmiie_misc"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    },
+    "interior": {
+      "match": {
+        "materialNames": [
+          "seatmiie_interior"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    },
+    "brakes": {
+      "match": {
+        "materialNames": [
+          "seatmiie_brakes1"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    },
+    "badges": {
+      "match": {
+        "materialNames": [
+          "seatmiie_mii_logo"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    },
+    "mirror_glass": {
+      "match": {
+        "materialNames": [
+          "mirror"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    },
+    "indicators": {
+      "match": {
+        "materialNames": [
+          "seatmiie_signal_L"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    },
+    "tail_lights": {
+      "match": {
+        "materialNames": [
+          "seatmiie_taillight"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    },
+    "low_beam": {
+      "match": {
+        "materialNames": [
+          "seatmiie_lowbeam"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    },
+    "reverse_lights": {
+      "match": {
+        "materialNames": [
+          "seatmiie_reverselight"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    },
+    "headlights": {
+      "match": {
+        "materialNames": [
+          "seatmiie_headlight"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    },
+    "fog_lights": {
+      "match": {
+        "materialNames": [
+          "seatmiie_foglight"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    },
+    "third_brake_light": {
+      "match": {
+        "materialNames": [
+          "seatmiie_chmsl"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    },
+    "license_plate": {
+      "match": {
+        "materialNames": [
+          "Kenteken-NL-J797JS"
+        ]
+      },
+      "mode": "original",
+      "colorSource": "original"
+    }
+  },
+  "parts": {
+    "wheel_front_left": {
+      "match": {
+        "nodeNames": [
+          "seatmiie_wheel_FL"
+        ]
+      },
+      "role": "wheel",
+      "detached": true,
+      "side": "left",
+      "axle": "front",
+      "transform": {
+        "mode": "offset",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "calibrationRequired": true
+    },
+    "wheel_front_right": {
+      "match": {
+        "nodeNames": [
+          "seatmiie_wheel_FR"
+        ]
+      },
+      "role": "wheel",
+      "detached": true,
+      "side": "right",
+      "axle": "front",
+      "transform": {
+        "mode": "offset",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "calibrationRequired": true
+    },
+    "wheel_rear_left": {
+      "match": {
+        "nodeNames": [
+          "seatmiie_wheel_RL"
+        ]
+      },
+      "role": "wheel",
+      "detached": true,
+      "side": "left",
+      "axle": "rear",
+      "transform": {
+        "mode": "offset",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "calibrationRequired": true
+    },
+    "wheel_rear_right": {
+      "match": {
+        "nodeNames": [
+          "seatmiie_wheel_RR"
+        ]
+      },
+      "role": "wheel",
+      "detached": true,
+      "side": "right",
+      "axle": "rear",
+      "transform": {
+        "mode": "offset",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "calibrationRequired": true
+    }
+  },
+  "transforms": {
+    "defaultMode": "offset",
+    "positionUnit": "meters",
+    "rotationUnit": "degrees",
+    "scaleMode": "multiplicative"
+  },
+  "rendering": {
+    "glassDefaultMode": "frosted",
+    "preserveUnmatchedMaterials": true
+  },
+  "camera": {}
+}
