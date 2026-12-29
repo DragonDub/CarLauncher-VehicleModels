@@ -33,7 +33,7 @@
       "role": "vehicle_paint",
       "match": {
         "materialNames": [
-          "am5eunew1-material"
+          "am5eunew1"
         ]
       },
       "enabled": true
@@ -42,7 +42,7 @@
       "role": "glass",
       "match": {
         "materialNames": [
-          "am5eunew1_glass-material"
+          "am5eunew1_glass"
         ]
       },
       "mode": "frosted",
@@ -54,7 +54,7 @@
     "tire": {
       "match": {
         "materialNames": [
-          "tire_01a-material"
+          "tire_01a"
         ],
         "nodeNames": [
           "fmmazda2_tires"
@@ -69,7 +69,7 @@
     "chrome": {
       "match": {
         "materialNames": [
-          "am5eunew1_chrome-material"
+          "am5eunew1_chrome"
         ]
       },
       "mode": "original",
@@ -81,7 +81,7 @@
     "underbody": {
       "match": {
         "materialNames": [
-          "am5eunew1_underbody-material"
+          "am5eunew1_underbody"
         ]
       },
       "mode": "original"
@@ -89,9 +89,8 @@
     "rim": {
       "match": {
         "materialNames": [
-          "am5eunew1_chrome-material",
-          "am5eunew1_raceparts-material",
-          "am5eunew1_grey2-material"
+          "am5eunew1_raceparts",
+          "am5eunew1_grey2"
         ]
       },
       "mode": "original"
