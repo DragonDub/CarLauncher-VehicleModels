@@ -7,12 +7,21 @@ This directory is reserved for the SEAT Mii Electric vehicle model used by CarLa
 - Title: Seat Mii Electric
 - Creator shown on Sketchfab: KOElkast1007
 - Sketchfab: https://sketchfab.com/3d-models/seat-mii-electric-6f3022328ab0487b845c2bbacbe293e8
-- Published: 2024-12-21
-- Source page reports approximately 1.2M triangles and 598.5k vertices.
-- The Sketchfab description states that the model was ripped from a BeamNG.drive mod and links to: https://www.modland.net/beamng.drive-mods/cars/seat-mii-electric.html
-- Sketchfab currently displays the “Free Standard” license label.
+- Published on Sketchfab: 2024-12-21
+- Sketchfab page reports approximately 1.2M triangles and 598.5k vertices.
+- The Sketchfab description states that the model was ripped from a BeamNG.drive mod and links to the ModLand listing below.
 
-**Rights review required:** The uploader's description says the asset was ripped from a third-party BeamNG.drive mod. The Sketchfab license label alone does not establish that the uploader owns the necessary rights or can authorize redistribution of the underlying mod-derived asset. Do not commit or redistribute the downloaded model in this public repository until the original mod's terms and the uploader's authority to license it have been verified, or explicit permission has been obtained from the relevant rights holder.
+## Original BeamNG mod source
+
+- ModLand listing: https://www.modland.net/beamng.drive-mods/cars/seat-mii-electric.html
+- Listing title: "Seat Mii Electric Release"
+- Account shown as uploader: Robloxian490197208
+- Credits on the listing: "TTN - TwoTwoNine"
+- The listing's comments include a claim that the upload was reposted from TwoTwoNine / TTN's server. This is a user comment, not independent proof of authorship or permission.
+- The listing provides an external Sharemods download named `TTNLQSeatMiiElectric.zip`.
+- The listing does not show a clear license or redistribution grant for the 3D assets.
+
+**Rights review required:** The Sketchfab description says the asset was ripped from a third-party BeamNG.drive mod, while the ModLand page appears to be a repost and credits TTN / TwoTwoNine. Neither the Sketchfab “Free Standard” label nor the ModLand download link, by itself, proves that the Sketchfab uploader or ModLand uploader owns the underlying model rights or may authorize redistribution outside BeamNG.drive. Do not commit or redistribute the downloaded model in this public repository until the original creator/rightsholder and the applicable permissions have been verified, or explicit permission has been obtained from the relevant rights holder.
 
 ## Expected files
 
@@ -23,7 +32,9 @@ This directory is reserved for the SEAT Mii Electric vehicle model used by CarLa
 
 ## Integration checklist
 
-- [ ] Resolve the redistribution rights issue described above.
+- [ ] Identify and contact the original model creator / rights holder (the ModLand listing credits TTN - TwoTwoNine).
+- [ ] Obtain or verify explicit permission for conversion to GLB and redistribution in the public CarLauncher vehicle-model repository.
+- [ ] Record the exact license terms and required attribution.
 - [ ] Add the authorized source model and preserve its original license information.
 - [ ] Convert to GLB and optimize for mobile rendering.
 - [ ] Inspect mesh and material names; map body paint, glass, tires, rims, badges and other fixed-finish parts in `config.json`.
