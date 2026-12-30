@@ -7,9 +7,9 @@ Run with:
     --config models/brand/model/config.json \
     --output models/brand/model/render
 
-The model config must contain renderAssets.camera with source-space position,
-target, upVector and yawAxis, plus renderAssets.layers material-key mappings.
-Camera calibration is intentionally model-specific and never guessed here.
+The model config must contain renderAssets.camera with front/rear reference nodes,
+upVector and framing values, plus renderAssets.layers material-key mappings.
+Camera references and framing remain model-specific.
 """
 from __future__ import annotations
 
@@ -332,6 +332,7 @@ def main():
     manifest = {
         "schemaVersion": 1,
         "defaultView": "rear",
+        "cameraCalibrationStatus": camera_config.get("calibrationStatus", "provisional"),
         "yawAngles": list(ANGLES),
         "layers": sorted({Path(path).name.removesuffix(".png") for path in generated}),
         "assets": asset_records,
