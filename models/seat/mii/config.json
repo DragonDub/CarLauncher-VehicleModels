@@ -380,6 +380,9 @@
       ],
       "fogLight": [
         "fog_lights"
+      ],
+      "brakeLight": [
+        "tail_lights"
       ]
     },
     "assetsPublished": false,
