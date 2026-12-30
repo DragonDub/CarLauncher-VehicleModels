@@ -346,6 +346,21 @@
       "fogLight": [
         "fog_lights"
       ]
+    },
+    "assetsPublished": false,
+    "camera": {
+      "frontReferenceNode": "fmmazda2_bumper_F",
+      "rearReferenceNode": "fmmazda2_bumper_R",
+      "upVector": [
+        0,
+        0,
+        1
+      ],
+      "distance": 5.5,
+      "height": 1.6,
+      "targetHeightOffset": 0.35,
+      "orthoScale": 4.5,
+      "calibrationStatus": "provisional"
     }
   }
 }
