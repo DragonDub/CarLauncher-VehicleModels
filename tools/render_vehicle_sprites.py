@@ -7,9 +7,9 @@ Run with:
     --config models/brand/model/config.json \
     --output models/brand/model/render
 
-The model config must contain renderAssets.camera with front/rear reference nodes,
-upVector and framing values, plus renderAssets.layers material-key mappings.
-Camera references and framing remain model-specific.
+The model config must contain renderAssets.camera with rearDirection, upVector
+and framing values, plus renderAssets.layers material-key mappings. Rear direction
+and framing remain model-specific; the camera target is derived from mesh bounds.
 """
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ def read_config(path: Path):
     config = json.loads(path.read_text(encoding="utf-8"))
     render = config.get("renderAssets") or {}
     camera = render.get("camera") or {}
-    required = ("frontReferenceNode", "rearReferenceNode", "upVector", "distance", "height", "orthoScale")
+    required = ("rearDirection", "upVector", "distance", "height", "orthoScale")
     missing = [key for key in required if key not in camera]
     if missing:
         raise ValueError(
@@ -68,6 +68,8 @@ def read_config(path: Path):
         raise ValueError("renderAssets.yawAngles must match the seven supported rear angles.")
     if len(camera.get("upVector") or []) != 3:
         raise ValueError("renderAssets.camera.upVector must contain three coordinates.")
+    if len(camera.get("rearDirection") or []) != 3:
+        raise ValueError("renderAssets.camera.rearDirection must contain three coordinates.")
     if any(float(camera[key]) <= 0.0 for key in ("distance", "height", "orthoScale")):
         raise ValueError("Camera distance, height and orthoScale must be positive.")
     layers = render.get("layers") or {}
@@ -102,27 +104,15 @@ def import_model(model_path: Path):
 
 
 def resolve_rear_camera(meshes, camera_config):
-    def resolve_node(name):
-        direct = bpy.data.objects.get(name)
-        if direct is not None:
-            return direct
-        candidates = [obj for obj in bpy.data.objects if obj.name.split(".")[0] == name]
-        return candidates[0] if len(candidates) == 1 else None
-
-    front = resolve_node(camera_config["frontReferenceNode"])
-    rear = resolve_node(camera_config["rearReferenceNode"])
-    if front is None or rear is None:
-        raise ValueError(
-            "Rear camera reference nodes were not found in the imported GLB: "
-            + str(camera_config["frontReferenceNode"]) + " / "
-            + str(camera_config["rearReferenceNode"])
-        )
-
+    # GLB node transforms are not reliable camera references: some exporters bake
+    # geometry into mesh vertices and leave their named EMPTY nodes at the origin.
+    # The model config therefore supplies only the rear-facing direction; framing
+    # is calculated from the imported mesh geometry itself.
     up = Vector(camera_config["upVector"]).normalized()
-    rear_direction = rear.matrix_world.translation - front.matrix_world.translation
+    rear_direction = Vector(camera_config["rearDirection"])
     rear_direction -= up * rear_direction.dot(up)
     if rear_direction.length < 1e-4:
-        raise ValueError("Front and rear camera reference nodes have no horizontal separation.")
+        raise ValueError("Camera rearDirection must have a non-zero horizontal component.")
     rear_direction.normalize()
 
     world_corners = [
