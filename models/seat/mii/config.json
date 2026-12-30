@@ -343,5 +343,44 @@
     "glassDefaultMode": "frosted",
     "preserveUnmatchedMaterials": true
   },
-  "camera": {}
+  "camera": {},
+  "renderAssets": {
+    "schemaVersion": 1,
+    "defaultView": "rear",
+    "yawAngles": [
+      -45,
+      -30,
+      -15,
+      0,
+      15,
+      30,
+      45
+    ],
+    "layers": {
+      "bodyPaint": [
+        "body_paint"
+      ],
+      "lowBeam": [
+        "low_beam"
+      ],
+      "highBeam": [
+        "headlights"
+      ],
+      "tailLight": [
+        "tail_lights"
+      ],
+      "thirdBrakeLight": [
+        "third_brake_light"
+      ],
+      "indicatorLeft": [
+        "indicators"
+      ],
+      "reverseLight": [
+        "reverse_lights"
+      ],
+      "fogLight": [
+        "fog_lights"
+      ]
+    }
+  }
 }
