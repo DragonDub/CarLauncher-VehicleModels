@@ -49,7 +49,7 @@ Before rendering a model, calibrate its camera in that model's config.json:
 
 The camera framing values are provisional examples. Each published model now declares its own front/rear reference node names and provisional framing. The generator derives the rear direction and model center from those nodes. Review all seven angles in Blender before changing calibrationStatus to calibrated and assetsPublished to true. Never publish provisional output as a runtime sprite package.
 
-The layer mapping values refer to keys under materials in the same model config. The generator resolves those keys to exact source material names and fails if a selector is missing from the GLB.
+The layer mapping values refer to keys under materials in the same model config. The generator resolves those keys to exact source material names and fails if a selector is missing from the GLB. The front/rear node names and framing values currently stored in the Mazda and SEAT configs are provisional. The generator records that status in manifest.json; the app refuses to install a package until the camera is visually reviewed, calibrationStatus is changed to calibrated, and assetsPublished is set to true.
 
 ## Generate
 
@@ -63,6 +63,8 @@ blender --background --python tools/render_vehicle_sprites.py -- `
 ~~~
 
 For SEAT, replace the three model/config/output paths accordingly.
+
+The default output resolution is 1280×1024 (height 1024, aspect ratio 1.25), matching the current vehicle panel. Use --resolution and --aspect-ratio only when deliberately targeting another panel layout.
 
 The output layout is:
 
