@@ -45,7 +45,8 @@ def parse_args():
     parser.add_argument("--model", required=True)
     parser.add_argument("--config", required=True)
     parser.add_argument("--output", required=True)
-    parser.add_argument("--resolution", type=int, default=1024)
+    parser.add_argument("--resolution", type=int, default=1024, help="Render height in pixels")
+    parser.add_argument("--aspect-ratio", type=float, default=1.25)
     parser.add_argument("--samples", type=int, default=32)
     return parser.parse_args(argv)
 
@@ -168,10 +169,10 @@ def make_material(name, color, alpha=1.0, emission=False):
     return material
 
 
-def setup_scene(camera_config, resolution, samples):
+def setup_scene(camera_config, resolution, aspect_ratio, samples):
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE_NEXT"
-    scene.render.resolution_x = resolution
+    scene.render.resolution_x = int(round(resolution * aspect_ratio))
     scene.render.resolution_y = resolution
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
@@ -286,7 +287,9 @@ def main():
             all_lights.update(names)
     material_lookup = {"all_lights": all_lights}
 
-    scene, camera = setup_scene(camera_config, args.resolution, args.samples)
+    if args.aspect_ratio <= 0.0 or args.aspect_ratio > 3.0:
+        raise ValueError("--aspect-ratio must be between 0 and 3.")
+    scene, camera = setup_scene(camera_config, args.resolution, args.aspect_ratio, args.samples)
     configure_lighting(scene)
     base_position, target, up, yaw_axis = resolve_rear_camera(meshes, camera_config)
     yaw_axis.normalize()
