@@ -30,6 +30,7 @@ LIGHT_COLORS = {
     "highBeam": (1.0, 1.0, 0.92, 1.0),
     "tailLight": (1.0, 0.015, 0.01, 1.0),
     "brakeLight": (1.0, 0.0, 0.0, 1.0),
+    "thirdBrakeLight": (1.0, 0.0, 0.0, 1.0),
     "indicatorLeft": (1.0, 0.28, 0.005, 1.0),
     "indicatorRight": (1.0, 0.28, 0.005, 1.0),
     "reverseLight": (0.92, 0.96, 1.0, 1.0),
@@ -188,11 +189,12 @@ def render_pass(scene, meshes, original_slots, material_lookup, selected_names,
                     keep = source_name in selected_names
                 elif mode not in ("body", "paintMask"):
                     keep = source_name in selected_names
-                obj.material_slots[index].material = (
-                    selected if keep and source_name in selected_names
-                    else original if keep
-                    else transparent
-                )
+                if not keep:
+                    obj.material_slots[index].material = transparent
+                elif mode == "body":
+                    obj.material_slots[index].material = original
+                else:
+                    obj.material_slots[index].material = selected
         scene.render.filepath = str(output_path)
         bpy.ops.render.render(write_still=True)
     finally:
