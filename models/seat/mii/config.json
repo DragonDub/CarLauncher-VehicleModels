@@ -387,8 +387,6 @@
     },
     "assetsPublished": false,
     "camera": {
-      "frontReferenceNode": "seatmiie_bumper_F",
-      "rearReferenceNode": "seatmiie_bumper_R",
       "upVector": [
         0,
         0,
@@ -398,7 +396,12 @@
       "height": 1.6,
       "targetHeightOffset": 0.35,
       "orthoScale": 4.5,
-      "calibrationStatus": "provisional"
+      "calibrationStatus": "provisional",
+      "rearDirection": [
+        0,
+        1,
+        0
+      ]
     }
   }
 }
