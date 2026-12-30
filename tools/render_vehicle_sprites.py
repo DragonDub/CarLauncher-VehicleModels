@@ -106,8 +106,9 @@ def resolve_rear_camera(meshes, camera_config):
 
     up = Vector(camera_config["upVector"]).normalized()
     rear_direction = rear.matrix_world.translation - front.matrix_world.translation
+    rear_direction -= up * rear_direction.dot(up)
     if rear_direction.length < 1e-4:
-        raise ValueError("Front and rear camera reference nodes have no separation.")
+        raise ValueError("Front and rear camera reference nodes have no horizontal separation.")
     rear_direction.normalize()
 
     world_corners = [
