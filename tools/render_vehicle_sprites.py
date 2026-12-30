@@ -95,8 +95,15 @@ def import_model(model_path: Path):
 
 
 def resolve_rear_camera(meshes, camera_config):
-    front = bpy.data.objects.get(camera_config["frontReferenceNode"])
-    rear = bpy.data.objects.get(camera_config["rearReferenceNode"])
+    def resolve_node(name):
+        direct = bpy.data.objects.get(name)
+        if direct is not None:
+            return direct
+        candidates = [obj for obj in bpy.data.objects if obj.name.split(".")[0] == name]
+        return candidates[0] if len(candidates) == 1 else None
+
+    front = resolve_node(camera_config["frontReferenceNode"])
+    rear = resolve_node(camera_config["rearReferenceNode"])
     if front is None or rear is None:
         raise ValueError(
             "Rear camera reference nodes were not found in the imported GLB: "
