@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Validate catalog assets and config selectors against their source GLB files.
+"""Generate and validate the vehicle catalog from repository assets.
 
-Run from the repository root:
+Validate:
     python tools/validate_catalog.py
+
+Regenerate checksums, sizes and immutable URLs:
+    python tools/validate_catalog.py --write --ref <40-character-commit-sha>
+
 Only the Python standard library is required.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
+import re
 import struct
 import sys
 from pathlib import Path
@@ -16,20 +22,32 @@ from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog.json"
+RAW_BASE = "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels"
 
 
 def fail(message: str) -> None:
     raise ValueError(message)
 
 
-def repo_path(url: str) -> Path:
+def parse_asset_url(url: str) -> tuple[str, Path]:
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.netloc != "raw.githubusercontent.com":
         fail(f"Expected a raw.githubusercontent.com HTTPS URL: {url}")
-    parts = parsed.path.lstrip("/").split("/", 2)
-    if len(parts) != 3 or parts[0] != "DragonDub" or parts[1] != "CarLauncher-VehicleModels" or not parts[2].startswith("main/"):
-        fail(f"Expected a URL targeting this repository's main branch: {url}")
-    return ROOT / unquote(parts[2][5:])
+    parts = parsed.path.lstrip("/").split("/", 3)
+    if len(parts) != 4 or parts[0] != "DragonDub" or parts[1] != "CarLauncher-VehicleModels":
+        fail(f"URL does not point to this repository: {url}")
+    ref, relative = parts[2], unquote(parts[3])
+    if ref != "main" and not re.fullmatch(r"[0-9a-f]{40}", ref):
+        fail(f"URL must use 'main' or a full immutable commit SHA: {url}")
+    path = (ROOT / relative).resolve()
+    if ROOT.resolve() not in path.parents:
+        fail(f"URL path escapes repository root: {url}")
+    return ref, path
+
+
+def pinned_url(path: Path, ref: str) -> str:
+    relative = path.resolve().relative_to(ROOT.resolve()).as_posix()
+    return f"{RAW_BASE}/{ref}/{relative}"
 
 
 def read_glb(path: Path) -> dict:
@@ -47,7 +65,7 @@ def read_glb(path: Path) -> dict:
         if end > len(data):
             fail(f"{path}: GLB chunk exceeds file length")
         if chunk_type == 0x4E4F534A:
-            return json.loads(data[offset:end].decode("utf-8").rstrip(" \t\r\n\0"))
+            return json.loads(data[offset:end].decode("utf-8").rstrip(" \\t\\r\\n\\0"))
         offset = end
     fail(f"{path}: JSON chunk not found")
 
@@ -57,10 +75,49 @@ def names_from_match(value: dict, key: str) -> set[str]:
     return set(match.get(key) or [])
 
 
+def refresh_catalog(catalog: dict, ref: str) -> bool:
+    if not re.fullmatch(r"[0-9a-f]{40}", ref):
+        fail("--ref must be a full 40-character commit SHA")
+    changed = False
+    for entry in catalog.get("models") or []:
+        asset_ref, asset_path = parse_asset_url(entry["url"])
+        config_ref, config_path = parse_asset_url(entry["configUrl"])
+        if not asset_path.is_file():
+            fail(f"{entry['id']}: GLB not found: {asset_path}")
+        if not config_path.is_file():
+            fail(f"{entry['id']}: config not found: {config_path}")
+        if asset_path.parent != config_path.parent:
+            fail(f"{entry['id']}: GLB and config must be stored together")
+        data = asset_path.read_bytes()
+        read_glb(asset_path)
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        if config.get("model", {}).get("asset") != asset_path.name:
+            fail(f"{entry['id']}: config model.asset does not match catalog GLB")
+        if config.get("model", {}).get("catalogId") != entry["id"]:
+            fail(f"{entry['id']}: config catalogId does not match catalog entry")
+        updates = {
+            "url": pinned_url(asset_path, ref),
+            "configUrl": pinned_url(config_path, ref),
+            "fileSizeBytes": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(),
+        }
+        for key, value in updates.items():
+            if entry.get(key) != value:
+                entry[key] = value
+                changed = True
+    if changed:
+        catalog["catalogVersion"] = int(catalog.get("catalogVersion", 0)) + 1
+    return changed
+
+
 def validate_model(entry: dict) -> list[str]:
     model_id = entry["id"]
-    asset_path = repo_path(entry["url"])
-    config_path = repo_path(entry["configUrl"])
+    asset_ref, asset_path = parse_asset_url(entry["url"])
+    config_ref, config_path = parse_asset_url(entry["configUrl"])
+    if not re.fullmatch(r"[0-9a-f]{40}", asset_ref) or not re.fullmatch(r"[0-9a-f]{40}", config_ref):
+        fail(f"{model_id}: published asset and config URLs must use immutable commit SHAs")
+    if asset_ref != config_ref:
+        fail(f"{model_id}: GLB and config must be pinned to the same commit")
     if not asset_path.is_file():
         fail(f"{model_id}: GLB not found: {asset_path.relative_to(ROOT)}")
     if not config_path.is_file():
@@ -71,7 +128,7 @@ def validate_model(entry: dict) -> list[str]:
         fail(f"{model_id}: fileSizeBytes mismatch ({len(data)} != {entry['fileSizeBytes']})")
     digest = hashlib.sha256(data).hexdigest()
     if digest != entry["sha256"].lower():
-        fail(f"{model_id}: SHA-256 mismatch ({digest})")
+        fail(f"{model_id}: SHA-256 mismatch (catalog={entry['sha256']}, actual={digest})")
 
     glb = read_glb(asset_path)
     if asset_path.parent != config_path.parent:
@@ -118,10 +175,7 @@ def validate_model(entry: dict) -> list[str]:
     }
     if len(wheels) != 4:
         fail(f"{model_id}: expected four detached wheel parts, found {len(wheels)}")
-    wheel_positions = {
-        (part.get("axle"), part.get("side"))
-        for part in wheels.values()
-    }
+    wheel_positions = {(part.get("axle"), part.get("side")) for part in wheels.values()}
     expected_wheel_positions = {
         ("front", "left"), ("front", "right"),
         ("rear", "left"), ("rear", "right"),
@@ -136,11 +190,18 @@ def validate_model(entry: dict) -> list[str]:
     if (entry.get("license") or {}).get("id") == "UNVERIFIED":
         warnings.append(f"{model_id}: redistribution license is not verified")
     print(f"OK  {model_id}: {len(material_names)} GLB materials, {len(node_names)} nodes, "
-          f"{len(wheels)} detached wheels, {len(data):,} bytes")
+          f"{len(wheels)} detached wheels, {len(data):,} bytes, SHA-256 {digest}")
     return warnings
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="regenerate hashes, sizes and pinned URLs")
+    parser.add_argument("--ref", help="full commit SHA containing the model/config files (required with --write)")
+    args = parser.parse_args()
+    if args.write and not args.ref:
+        parser.error("--write requires --ref <full-commit-sha>")
+
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     if catalog.get("schemaVersion") != 1:
         fail("Unsupported catalog schema")
@@ -148,6 +209,13 @@ def main() -> int:
     ids = [entry.get("id") for entry in entries]
     if len(ids) != len(set(ids)):
         fail("Catalog contains duplicate model IDs")
+
+    if args.write:
+        if refresh_catalog(catalog, args.ref):
+            CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            print(f"Updated catalog.json to catalogVersion {catalog['catalogVersion']}")
+        else:
+            print("catalog.json already matches all local model assets")
 
     warnings = []
     for entry in entries:
