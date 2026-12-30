@@ -212,7 +212,7 @@ def main() -> int:
 
     if args.write:
         if refresh_catalog(catalog, args.ref):
-            CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(f"Updated catalog.json to catalogVersion {catalog['catalogVersion']}")
         else:
             print("catalog.json already matches all local model assets")
