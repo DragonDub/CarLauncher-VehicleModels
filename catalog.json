@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 6,
+  "catalogVersion": 7,
   "models": [
     {
       "id": "mazda2_de_5d",
@@ -27,7 +27,7 @@
       "subtitle": "2017 · Elektro · Schrägheck · 5 Türen",
       "version": 1,
       "format": "glb",
-      "url": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/main/models/seat/mii/seat_mii.glb",
+      "url": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/63492a2974b75e1ac1e63162eec79aa075fac6e2/models/seat/mii/seat_mii.glb",
       "configUrl": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/main/models/seat/mii/config.json",
       "fileSizeBytes": 3432720,
       "sha256": "1ab0c3d3f2f07b681fb30e28f41b2352f5f62f4a126ed9e2dce0d9c98b948974",
