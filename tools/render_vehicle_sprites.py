@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Vector, Quaternion
+from mathutils import Matrix, Vector, Quaternion
 
 
 ANGLES = (-45, -30, -15, 0, 15, 30, 45)
@@ -146,13 +146,12 @@ def setup_scene(camera_config, resolution, samples):
 
 def point_camera(camera, position, target, up):
     camera.location = position
-    direction = (target - position).normalized()
-    camera.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
-    # Apply configured up vector by rolling around the view direction.
-    current_up = camera.rotation_euler.to_quaternion() @ Vector((0, 1, 0))
-    desired_up = up.normalized()
-    roll = current_up.rotation_difference(desired_up)
-    camera.rotation_euler = (roll @ camera.rotation_euler.to_quaternion()).to_euler()
+    forward = (target - position).normalized()
+    right = forward.cross(up).normalized()
+    corrected_up = right.cross(forward).normalized()
+    # Camera local axes are +X right, +Y up and -Z forward.
+    rotation_matrix = Matrix((right, corrected_up, -forward)).transposed()
+    camera.rotation_euler = rotation_matrix.to_euler()
 
 
 def configure_lighting(scene):
