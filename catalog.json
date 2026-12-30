@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 9,
+  "catalogVersion": 10,
   "models": [
     {
       "id": "mazda2_de_5d",
@@ -8,8 +8,8 @@
       "subtitle": "2007–2014 · Schrägheck · 5 Türen",
       "version": 1,
       "format": "glb",
-      "url": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/dd40c79e3959630037d76ce94106d4165b2249de/models/mazda/mazda2_de_2007_2014/mazda2_de_2007_2014.glb",
-      "configUrl": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/3cd28a777e328c76ee9ad9dbbeeade79de7908b0/models/mazda/mazda2_de_2007_2014/config.json",
+      "url": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/2171fa8a93071a06687b93e81ce3b5840337bdf9/models/mazda/mazda2_de_2007_2014/mazda2_de_2007_2014.glb",
+      "configUrl": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/2171fa8a93071a06687b93e81ce3b5840337bdf9/models/mazda/mazda2_de_2007_2014/config.json",
       "fileSizeBytes": 5765552,
       "sha256": "1a01d7afa776b51deecba8109f78874d692ac4210a63a85a5131fd01781ed927",
       "license": {
@@ -27,8 +27,8 @@
       "subtitle": "2017 · Elektro · Schrägheck · 5 Türen",
       "version": 1,
       "format": "glb",
-      "url": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/dd40c79e3959630037d76ce94106d4165b2249de/models/seat/mii/seat_mii.glb",
-      "configUrl": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/3cd28a777e328c76ee9ad9dbbeeade79de7908b0/models/seat/mii/config.json",
+      "url": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/2171fa8a93071a06687b93e81ce3b5840337bdf9/models/seat/mii/seat_mii.glb",
+      "configUrl": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/2171fa8a93071a06687b93e81ce3b5840337bdf9/models/seat/mii/config.json",
       "fileSizeBytes": 3432720,
       "sha256": "b5c4d333b28080b8dce844748596d937ea6231cb08a8d731907af3db7668bcd6",
       "license": {
