@@ -1,0 +1,50 @@
+name: Publish vehicle catalog
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "models/**"
+      - "tools/validate_catalog.py"
+      - ".github/workflows/publish-catalog.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vehicle-catalog-main
+  cancel-in-progress: false
+
+jobs:
+  generate-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Generate catalog from committed model files
+        run: python tools/validate_catalog.py --write --ref "${GITHUB_SHA}"
+
+      - name: Validate generated catalog
+        run: python tools/validate_catalog.py
+
+      - name: Commit catalog when metadata changed
+        run: |
+          if git diff --quiet -- catalog.json; then
+            echo "Catalog is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git commit -m "Update vehicle catalog metadata"
+          git push origin HEAD:main
