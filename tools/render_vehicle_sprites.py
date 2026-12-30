@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import hashlib
 import os
 import sys
 from pathlib import Path
@@ -280,11 +281,22 @@ def main():
         )
         generated.append(str(angle_dir / "paintMask.png"))
 
+    asset_records = {}
+    for asset_path in generated:
+        file_path = Path(asset_path)
+        relative_path = file_path.relative_to(output_root).as_posix()
+        payload = file_path.read_bytes()
+        asset_records[relative_path] = {
+            "bytes": len(payload),
+            "sha256": hashlib.sha256(payload).hexdigest(),
+        }
+
     manifest = {
         "schemaVersion": 1,
         "defaultView": "rear",
         "yawAngles": list(ANGLES),
         "layers": sorted({Path(path).name.removesuffix(".png") for path in generated}),
+        "assets": asset_records,
         "sourceModel": str(model_path.name),
         "generatedBy": "tools/render_vehicle_sprites.py",
     }
