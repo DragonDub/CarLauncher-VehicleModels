@@ -7,7 +7,7 @@ The first runtime target is a rear-facing vehicle sprite driving away along the 
 - tools/render_vehicle_sprites.py: Blender background renderer for seven rear yaw samples.
 - Mazda 2 config: material selectors for body paint, left/right indicators, tail lamps, brake lamps, low beam, reverse lamps and fog lamps.
 - SEAT Mii config: material selectors for body paint, low beam, headlamp layer, tail lamps, third brake lamp, left indicator, reverse lamps and fog lamps.
-- Provisional camera references and framing are stored for both models. Visual calibration and actual PNG output are pending. No generated sprite package is published yet.
+- Provisional rear direction and framing are stored for both models. Visual calibration and actual PNG output are pending. No generated sprite package is published yet.
 - Runtime image downloader/renderer: pending in CarLauncher.
 
 Do not mark a light as supported just because a material exists. A human visual review must confirm that the material represents the intended lamp and side in the rear view. For example, the SEAT source currently exposes a single seatmiie_signal_L material selector; the right indicator is not declared as supported until a separate right-side source is identified.
@@ -26,8 +26,7 @@ Before rendering a model, calibrate its camera in that model's config.json:
     "assetsPublished": false,
     "yawAngles": [-45, -30, -15, 0, 15, 30, 45],
     "camera": {
-      "frontReferenceNode": "model-specific-front-bumper-node",
-      "rearReferenceNode": "model-specific-rear-bumper-node",
+      "rearDirection": [0.0, 1.0, 0.0],
       "upVector": [0.0, 0.0, 1.0],
       "distance": 5.5,
       "height": 1.6,
@@ -47,9 +46,9 @@ Before rendering a model, calibrate its camera in that model's config.json:
 }
 ~~~
 
-The camera framing values are provisional examples. Each published model now declares its own front/rear reference node names and provisional framing. The generator derives the rear direction and model center from those nodes. Review all seven angles in Blender before changing calibrationStatus to calibrated and assetsPublished to true. Never publish provisional output as a runtime sprite package.
+The camera framing values are provisional examples. Each model declares its rearDirection and framing in its own config. The generator derives the target center and bounds from imported mesh geometry; it does not depend on named EMPTY nodes, because GLB exporters may bake transforms into mesh vertices and leave reference nodes at the origin. rearDirection is the horizontal vector from the model center toward its rear. Review all seven angles in Blender before changing calibrationStatus to calibrated and assetsPublished to true. Never publish provisional output as a runtime sprite package.
 
-The layer mapping values refer to keys under materials in the same model config. The generator resolves those keys to exact source material names and fails if a selector is missing from the GLB. The front/rear node names and framing values currently stored in the Mazda and SEAT configs are provisional. The generator records that status in manifest.json; the app refuses to install a package until the camera is visually reviewed, calibrationStatus is changed to calibrated, and assetsPublished is set to true.
+The layer mapping values refer to keys under materials in the same model config. The generator resolves those keys to exact source material names and fails if a selector is missing from the GLB. The rear direction and framing values currently stored in the Mazda and SEAT configs are provisional. The generator records that status in manifest.json; the app refuses to install a package until the camera is visually reviewed, calibrationStatus is changed to calibrated, and assetsPublished is set to true.
 
 ## Generate
 
