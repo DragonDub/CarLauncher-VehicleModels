@@ -64,6 +64,12 @@ def read_config(path: Path):
         )
     if render.get("defaultView", "rear") != "rear":
         raise ValueError("The first sprite pipeline only supports defaultView='rear'.")
+    if tuple(render.get("yawAngles") or ()) != ANGLES:
+        raise ValueError("renderAssets.yawAngles must match the seven supported rear angles.")
+    if len(camera.get("upVector") or []) != 3:
+        raise ValueError("renderAssets.camera.upVector must contain three coordinates.")
+    if any(float(camera[key]) <= 0.0 for key in ("distance", "height", "orthoScale")):
+        raise ValueError("Camera distance, height and orthoScale must be positive.")
     layers = render.get("layers") or {}
     if "bodyPaint" not in layers:
         raise ValueError("renderAssets.layers.bodyPaint must reference a paint material config key.")
