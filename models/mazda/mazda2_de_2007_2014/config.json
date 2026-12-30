@@ -103,6 +103,73 @@
         ]
       },
       "mode": "original"
+    },
+    "indicators_left": {
+      "role": "indicator",
+      "match": {
+        "materialNames": [
+          "am5eunew1_indicator_L",
+          "am5eunew1_indicator_L_orange"
+        ]
+      },
+      "mode": "original"
+    },
+    "indicators_right": {
+      "role": "indicator",
+      "match": {
+        "materialNames": [
+          "am5eunew1_indicator_R",
+          "am5eunew1_indicator_R_orange"
+        ]
+      },
+      "mode": "original"
+    },
+    "tail_lights": {
+      "role": "tail_light",
+      "match": {
+        "materialNames": [
+          "am5eunew1_rearlights",
+          "am5eunew1_rearlights_light"
+        ]
+      },
+      "mode": "original"
+    },
+    "brake_lights": {
+      "role": "brake_light",
+      "match": {
+        "materialNames": [
+          "am5eunew1_rearlights_brakeglow"
+        ]
+      },
+      "mode": "original"
+    },
+    "low_beam": {
+      "role": "low_beam",
+      "match": {
+        "materialNames": [
+          "am5eunew1_frontlights"
+        ]
+      },
+      "mode": "original"
+    },
+    "reverse_lights": {
+      "role": "reverse_light",
+      "match": {
+        "materialNames": [
+          "am5eunew1_reverselights"
+        ]
+      },
+      "mode": "original"
+    },
+    "fog_lights": {
+      "role": "fog_light",
+      "match": {
+        "materialNames": [
+          "am5eunew1_foglights",
+          "am5eunew1_foglights_red"
+        ]
+      },
+      "mode": "original"
     }
   },
   "parts": {
@@ -241,5 +308,44 @@
     "glassDefaultMode": "frosted",
     "preserveUnmatchedMaterials": true
   },
-  "camera": {}
+  "camera": {},
+  "renderAssets": {
+    "schemaVersion": 1,
+    "defaultView": "rear",
+    "yawAngles": [
+      -45,
+      -30,
+      -15,
+      0,
+      15,
+      30,
+      45
+    ],
+    "layers": {
+      "bodyPaint": [
+        "body_paint"
+      ],
+      "lowBeam": [
+        "low_beam"
+      ],
+      "tailLight": [
+        "tail_lights"
+      ],
+      "brakeLight": [
+        "brake_lights"
+      ],
+      "indicatorLeft": [
+        "indicators_left"
+      ],
+      "indicatorRight": [
+        "indicators_right"
+      ],
+      "reverseLight": [
+        "reverse_lights"
+      ],
+      "fogLight": [
+        "fog_lights"
+      ]
+    }
+  }
 }
