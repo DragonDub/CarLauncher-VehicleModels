@@ -7,7 +7,7 @@ The first runtime target is a rear-facing vehicle sprite driving away along the 
 - tools/render_vehicle_sprites.py: Blender background renderer for seven rear yaw samples.
 - Mazda 2 config: material selectors for body paint, left/right indicators, tail lamps, brake lamps, low beam, reverse lamps and fog lamps.
 - SEAT Mii config: material selectors for body paint, low beam, headlamp layer, tail lamps, third brake lamp, left indicator, reverse lamps and fog lamps.
-- Camera calibration and actual PNG output: pending. No generated sprite package is published yet.
+- Provisional camera references and framing are stored for both models. Visual calibration and actual PNG output are pending. No generated sprite package is published yet.
 - Runtime image downloader/renderer: pending in CarLauncher.
 
 Do not mark a light as supported just because a material exists. A human visual review must confirm that the material represents the intended lamp and side in the rear view. For example, the SEAT source currently exposes a single seatmiie_signal_L material selector; the right indicator is not declared as supported until a separate right-side source is identified.
@@ -23,13 +23,17 @@ Before rendering a model, calibrate its camera in that model's config.json:
   "renderAssets": {
     "schemaVersion": 1,
     "defaultView": "rear",
+    "assetsPublished": false,
     "yawAngles": [-45, -30, -15, 0, 15, 30, 45],
     "camera": {
-      "position": [0.0, -6.0, 2.2],
-      "target": [0.0, 0.0, 0.8],
+      "frontReferenceNode": "model-specific-front-bumper-node",
+      "rearReferenceNode": "model-specific-rear-bumper-node",
       "upVector": [0.0, 0.0, 1.0],
-      "yawAxis": [0.0, 0.0, 1.0],
-      "orthoScale": 4.5
+      "distance": 5.5,
+      "height": 1.6,
+      "targetHeightOffset": 0.35,
+      "orthoScale": 4.5,
+      "calibrationStatus": "provisional"
     },
     "layers": {
       "bodyPaint": ["body_paint"],
@@ -43,7 +47,7 @@ Before rendering a model, calibrate its camera in that model's config.json:
 }
 ~~~
 
-The camera numbers above are an example only, not calibrated values for either published model. Coordinate system, rear direction, up vector, target and framing differ by source asset. Never copy these numbers into a real model config without checking the GLB in Blender.
+The camera framing values are provisional examples. Each published model now declares its own front/rear reference node names and provisional framing. The generator derives the rear direction and model center from those nodes. Review all seven angles in Blender before changing calibrationStatus to calibrated and assetsPublished to true. Never publish provisional output as a runtime sprite package.
 
 The layer mapping values refer to keys under materials in the same model config. The generator resolves those keys to exact source material names and fails if a selector is missing from the GLB.
 
