@@ -54,11 +54,11 @@ def read_config(path: Path):
     config = json.loads(path.read_text(encoding="utf-8"))
     render = config.get("renderAssets") or {}
     camera = render.get("camera") or {}
-    required = ("position", "target", "upVector", "yawAxis")
+    required = ("frontReferenceNode", "rearReferenceNode", "upVector", "distance", "height", "orthoScale")
     missing = [key for key in required if key not in camera]
     if missing:
         raise ValueError(
-            "renderAssets.camera needs calibrated source-space values: "
+            "renderAssets.camera needs calibrated model references and framing values: "
             + ", ".join(missing)
         )
     if render.get("defaultView", "rear") != "rear":
@@ -92,6 +92,46 @@ def import_model(model_path: Path):
     if not meshes:
         raise RuntimeError("The GLB import produced no mesh objects.")
     return meshes
+
+
+def resolve_rear_camera(meshes, camera_config):
+    front = bpy.data.objects.get(camera_config["frontReferenceNode"])
+    rear = bpy.data.objects.get(camera_config["rearReferenceNode"])
+    if front is None or rear is None:
+        raise ValueError(
+            "Rear camera reference nodes were not found in the imported GLB: "
+            + str(camera_config["frontReferenceNode"]) + " / "
+            + str(camera_config["rearReferenceNode"])
+        )
+
+    up = Vector(camera_config["upVector"]).normalized()
+    rear_direction = rear.matrix_world.translation - front.matrix_world.translation
+    if rear_direction.length < 1e-4:
+        raise ValueError("Front and rear camera reference nodes have no separation.")
+    rear_direction.normalize()
+
+    world_corners = [
+        obj.matrix_world @ Vector(corner)
+        for obj in meshes
+        for corner in obj.bound_box
+    ]
+    minimum = Vector((
+        min(point.x for point in world_corners),
+        min(point.y for point in world_corners),
+        min(point.z for point in world_corners),
+    ))
+    maximum = Vector((
+        max(point.x for point in world_corners),
+        max(point.y for point in world_corners),
+        max(point.z for point in world_corners),
+    ))
+    target = (minimum + maximum) * 0.5 + up * float(camera_config.get("targetHeightOffset", 0.0))
+    position = (
+        target
+        + rear_direction * float(camera_config["distance"])
+        + up * float(camera_config["height"])
+    )
+    return position, target, up, up
 
 
 def make_material(name, color, alpha=1.0, emission=False):
@@ -240,10 +280,8 @@ def main():
 
     scene, camera = setup_scene(camera_config, args.resolution, args.samples)
     configure_lighting(scene)
-    target = Vector(camera_config["target"])
-    base_position = Vector(camera_config["position"])
-    up = Vector(camera_config["upVector"]).normalized()
-    yaw_axis = Vector(camera_config["yawAxis"]).normalized()
+    base_position, target, up, yaw_axis = resolve_rear_camera(meshes, camera_config)
+    yaw_axis.normalize()
     base_offset = base_position - target
 
     output_root.mkdir(parents=True, exist_ok=True)
