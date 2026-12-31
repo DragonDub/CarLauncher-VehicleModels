@@ -105,7 +105,7 @@
       "mode": "original"
     },
     "indicators_left": {
-      "role": "indicator",
+      "role": "indicator_left",
       "match": {
         "materialNames": [
           "am5eunew1_indicator_L",
@@ -115,7 +115,7 @@
       "mode": "original"
     },
     "indicators_right": {
-      "role": "indicator",
+      "role": "indicator_right",
       "match": {
         "materialNames": [
           "am5eunew1_indicator_R",
