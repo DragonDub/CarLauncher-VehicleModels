@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 14,
+  "catalogVersion": 15,
   "models": [
     {
       "id": "mazda2_de_5d",
@@ -28,7 +28,7 @@
       "version": 1,
       "format": "glb",
       "url": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/ef6993b567a798564744fe3de90db7b2b9f34f40/models/seat/mii/seat_mii.glb",
-      "configUrl": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/a7b8ff4a954b3ef5c437fa9ed8b907245f6356ac/models/seat/mii/config.json",
+      "configUrl": "https://raw.githubusercontent.com/DragonDub/CarLauncher-VehicleModels/60cbc0df3f774fe820c35c88657813aed5a7bd02/models/seat/mii/config.json",
       "fileSizeBytes": 3432720,
       "sha256": "b5c4d333b28080b8dce844748596d937ea6231cb08a8d731907af3db7668bcd6",
       "license": {
