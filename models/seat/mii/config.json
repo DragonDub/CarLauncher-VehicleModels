@@ -145,7 +145,8 @@
         ]
       },
       "mode": "original",
-      "colorSource": "original"
+      "colorSource": "original",
+      "role": "indicator"
     },
     "tail_lights": {
       "match": {
@@ -154,7 +155,8 @@
         ]
       },
       "mode": "original",
-      "colorSource": "original"
+      "colorSource": "original",
+      "role": "tail_light"
     },
     "low_beam": {
       "match": {
@@ -163,7 +165,8 @@
         ]
       },
       "mode": "original",
-      "colorSource": "original"
+      "colorSource": "original",
+      "role": "low_beam"
     },
     "reverse_lights": {
       "match": {
@@ -172,7 +175,8 @@
         ]
       },
       "mode": "original",
-      "colorSource": "original"
+      "colorSource": "original",
+      "role": "reverse_light"
     },
     "headlights": {
       "match": {
@@ -190,7 +194,8 @@
         ]
       },
       "mode": "original",
-      "colorSource": "original"
+      "colorSource": "original",
+      "role": "fog_light"
     },
     "third_brake_light": {
       "match": {
@@ -199,7 +204,8 @@
         ]
       },
       "mode": "original",
-      "colorSource": "original"
+      "colorSource": "original",
+      "role": "third_brake_light"
     },
     "license_plate": {
       "match": {
