@@ -146,7 +146,7 @@
       },
       "mode": "original",
       "colorSource": "original",
-      "role": "indicator"
+      "role": "indicator_left"
     },
     "tail_lights": {
       "match": {
@@ -179,6 +179,7 @@
       "role": "reverse_light"
     },
     "headlights": {
+      "role": "high_beam",
       "match": {
         "materialNames": [
           "seatmiie_headlight"
